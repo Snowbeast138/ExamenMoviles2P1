@@ -59,8 +59,8 @@ class FormularioActivity : AppCompatActivity() {
 
             val esValido = when (tipoSeleccionado) {
                 TipoBeca.INSTITUCIONAL -> ingreso in 4000.0..6000.0
-                TipoBeca.ESTATAL -> ingreso > 6000.0 && ingreso <= 8000.0
-                TipoBeca.FEDERAL -> ingreso > 8000.0 && ingreso <= 12000.0
+                TipoBeca.ESTATAL -> ingreso >= 6000.0 && ingreso <= 8000.0
+                TipoBeca.FEDERAL -> ingreso >= 8000.0 && ingreso <= 12000.0
             }
 
             if (esValido) {

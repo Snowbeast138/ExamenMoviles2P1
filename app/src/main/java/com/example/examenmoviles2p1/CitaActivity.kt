@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.widget.Button
 import android.widget.DatePicker
+import android.widget.TimePicker
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.gson.Gson
@@ -15,6 +16,7 @@ class CitaActivity : AppCompatActivity() {
         setContentView(R.layout.activity_cita)
 
         val datePicker = findViewById<DatePicker>(R.id.datePicker)
+        val timePicker = findViewById<TimePicker>(R.id.timePicker) // Referencia al TimePicker
         val btnAgendar = findViewById<Button>(R.id.btnAgendar)
 
         // 1. Recuperar el JSON que mandamos desde la notificación
@@ -25,18 +27,27 @@ class CitaActivity : AppCompatActivity() {
             val dia = datePicker.dayOfMonth
             val mes = datePicker.month + 1 // Los meses van de 0 a 11
             val anio = datePicker.year
-            val fechaSeleccionada = "$dia/$mes/$anio"
 
-            // 3. Convertir el JSON de vuelta a objeto y asignarle la fecha
+            // 2.5 Obtener hora del TimePicker
+            val hora = timePicker.hour
+            val minuto = timePicker.minute
+
+            // Formatear el minuto para que siempre tenga dos dígitos (ej. 05 en vez de 5)
+            val minutoFormateado = String.format("%02d", minuto)
+
+            // Juntamos todo en un solo String
+            val fechaHoraSeleccionada = "$dia/$mes/$anio a las $hora:$minutoFormateado"
+
+            // 3. Convertir el JSON de vuelta a objeto y asignarle la fecha con hora
             val gson = Gson()
             val solicitud = gson.fromJson(jsonRecibido, Solicitud::class.java)
-            solicitud.fechaCita = fechaSeleccionada
+            solicitud.fechaCita = fechaHoraSeleccionada
 
             // 4. Guardar en SharedPreferences
             guardarSolicitud(solicitud)
 
             // 5. Mostrar Toast y cerrar esta pantalla para volver al Main
-            Toast.makeText(this, "Cita agendada para: $fechaSeleccionada", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Cita agendada para: $fechaHoraSeleccionada", Toast.LENGTH_LONG).show()
 
             // Volver al inicio limpiando la pila de actividades
             val intentMain = android.content.Intent(this, MainActivity::class.java)
