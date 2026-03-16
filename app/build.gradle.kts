@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.examenmoviles2p1"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.examenmoviles2p1"
@@ -40,6 +40,10 @@ android {
 }
 
 dependencies {
+
+    //materials
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.android.material:material:1.12.0")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
