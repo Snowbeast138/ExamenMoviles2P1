@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAFAFA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Solicitud de Beca"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"
+            android:gravity="center" />
+
+        <EditText android:id="@+id/etCurp" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="CURP" android:inputType="textCapCharacters" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etNombre" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Nombre" android:inputType="textPersonName" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etApellidos" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Apellidos" android:inputType="textPersonName" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etDomicilio" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Domicilio" android:inputType="textPostalAddress" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/etIngreso" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Cantidad de Ingreso" android:inputType="numberDecimal" android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tipo de Beca:"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp"/>
+
+        <Spinner
+            android:id="@+id/spTipoBeca"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="#E0E0E0"
+            android:layout_marginBottom="24dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnLimpiar" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Limpiar" style="?attr/materialButtonOutlinedStyle" />
+            <Space android:layout_width="16dp" android:layout_height="wrap_content" />
+            <Button android:id="@+id/btnValidar" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Validar" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvMensaje"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="#323232"
+            android:textColor="#FFFFFF"
+            android:padding="12dp"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:visibility="gone"
+            android:elevation="4dp" />
+
+    </LinearLayout>
+</ScrollView>

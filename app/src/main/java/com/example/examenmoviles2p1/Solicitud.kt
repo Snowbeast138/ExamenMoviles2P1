@@ -12,5 +12,6 @@ data class Solicitud(
     val apellidos: String,
     val domicilio: String,
     val cantidadIngreso: Double,
-    val tipoBeca: TipoBeca
+    val tipoBeca: TipoBeca,
+    var fechaCita : String? = null
 )
